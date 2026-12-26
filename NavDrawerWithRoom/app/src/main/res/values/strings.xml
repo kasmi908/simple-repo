@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Mini Dictionary</string>
+    <string name="source_language">English</string>
+    <string name="target_language">Polish</string>
+</resources>

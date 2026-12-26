@@ -2,6 +2,9 @@ name: Mini Dictionary screenshots
 on:
   push:
     branches: [mini-dictionary]
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
