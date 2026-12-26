@@ -94,7 +94,11 @@ def run():
     tap("Clear search")
 
     drawer("Add word")
-    tap("Add word", last=True)  # submit the empty form to show validation
+    # Submit the empty form to show validation. The title and the closed drawer
+    # use the same text, so pick the match that sits on screen below the top bar.
+    button = [center(n) for n in nodes() if n.get("text") == "Add word"]
+    tap_at(max((p for p in button if 0 < p[0] < 1080), key=lambda p: p[1]))
+    find("This field is required", timeout=15)
     shot("05-add-word")
 
     drawer("Favorites")
